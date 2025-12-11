@@ -14,7 +14,7 @@ L'objectif : calculer des factorielles en Unison avec trois fonctions simples (`
 
 Dans un terminal WSL :
 
-```
+```bash
 curl https://debian.unison-lang.org/public.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/unison-computing.gpg
 echo 'deb [arch=amd64 signed-by=/etc/apt/trusted.gpg.d/unison-computing.gpg] https://debian.unison-lang.org/ trixie main' | sudo tee /etc/apt/sources.list.d/unison-computing.list
 sudo apt update
@@ -23,7 +23,7 @@ sudo apt install unisonweb
 
 Vérifiez que `ucm` est disponible :
 
-```
+```bash
 ucm
 ```
 
@@ -33,7 +33,7 @@ Vous devez voir le prompt Unison. Quittez avec `Ctrl+C` si nécessaire.
 
 Dans WSL :
 
-```
+```bash
 mkdir -p ~/unison-factorial-wsl
 cd ~/unison-factorial-wsl
 ```
@@ -46,14 +46,14 @@ Le projet contient un seul fichier source :
 
 Créez/éditez `factorial.u` avec votre éditeur (exemple avec `nano`) :
 
-```
+```bash
 cd ~/unison-factorial-wsl
 nano factorial.u
 ```
 
 Collez le contenu suivant :
 
-```
+```haskell
 factorial : Nat -> Nat
 factorial n =
   match n with
@@ -83,14 +83,14 @@ Sauvegardez et quittez :
 
 Dans un terminal WSL (dans le dossier du projet) :
 
-```
+```bash
 cd ~/unison-factorial-wsl
 ucm
 ```
 
 Au prompt `ucm` :
 
-```
+```haskell
 scratch/main> load factorial.u
 scratch/main> add
 ```
@@ -102,7 +102,7 @@ scratch/main> add
 
 Toujours dans `ucm` :
 
-```
+```haskell
 scratch/main> run 10
 ```
 
@@ -116,7 +116,7 @@ Pour modifier le code :
 1. Éditez `factorial.u` dans votre éditeur.  
 2. Dans `ucm` :
 
-   ```
+   ```haskell
    scratch/main> load factorial.u
    scratch/main> update
    scratch/main> run 10
@@ -134,6 +134,5 @@ Ce projet démontre l'essentiel d'Unison en 20 lignes de code :
 C'est un point de départ parfait pour explorer Unison : ajoutez des tests, des types personnalisés, des effets (`ability`), ou portez-le vers Unison Cloud pour du calcul distribué !
 
 [![Unison](https://img.shields.io/badge/Unison-1.0-blue?logo=unison)](https://www.unison-lang.org) [![WSL](https://img.shields.io/badge/WSL-Ubuntu-green?logo=ubuntu)](https://learn.microsoft.com/en-us/windows/wsl/)
-
 
 Voilà, le `README.md` est maintenant complet avec une conclusion qui résume les apports du projet et incite à l'extension !
