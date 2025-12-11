@@ -1,0 +1,13 @@
+factorial : Nat -> Nat
+factorial n =
+  match n with
+    0 -> 1
+    _ -> n * factorial (n - 1)
+
+factorialsUpTo : Nat -> [Nat]
+factorialsUpTo n =
+  List.map factorial (List.range 0 (n + 1))
+
+run : Nat -> [Nat]
+run n =
+  factorialsUpTo n
